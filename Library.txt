@@ -1,0 +1,100 @@
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class LibraryManagementSystem {
+
+    static ArrayList<String> books = new ArrayList<>();
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+            System.out.println("\n===== LIBRARY MANAGEMENT SYSTEM =====");
+            System.out.println("1. Add Book");
+            System.out.println("2. View Books");
+            System.out.println("3. Search Book");
+            System.out.println("4. Issue Book");
+            System.out.println("5. Return Book");
+            System.out.println("6. Delete Book");
+            System.out.println("7. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter book name: ");
+                    String name = sc.nextLine();
+                    books.add(name);
+                    System.out.println("Book added successfully!");
+                    break;
+
+                case 2:
+                    System.out.println("\nAvailable Books:");
+                    if (books.isEmpty()) {
+                        System.out.println("No books found.");
+                    } else {
+                        for (int i = 0; i < books.size(); i++) {
+                            System.out.println((i + 1) + ". " + books.get(i));
+                        }
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter book name to search: ");
+                    String search = sc.nextLine();
+
+                    if (books.contains(search)) {
+                        System.out.println("Book found!");
+                    } else {
+                        System.out.println("Book not found!");
+                    }
+                    break;
+
+                case 4:
+                    System.out.print("Enter book name to issue: ");
+                    String issue = sc.nextLine();
+
+                    if (books.remove(issue)) {
+                        System.out.println("Book issued successfully!");
+                    } else {
+                        System.out.println("Book not available!");
+                    }
+                    break;
+
+                case 5:
+                    System.out.print("Enter book name to return: ");
+                    String returned = sc.nextLine();
+                    books.add(returned);
+                    System.out.println("Book returned successfully!");
+                    break;
+
+                case 6:
+                    System.out.print("Enter book name to delete: ");
+                    String delete = sc.nextLine();
+
+                    if (books.remove(delete)) {
+                        System.out.println("Book deleted successfully!");
+                    } else {
+                        System.out.println("Book not found!");
+                    }
+                    break;
+
+                case 7:
+                    System.out.println("Thank you!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 7);
+
+        sc.close();
+    }
+}
